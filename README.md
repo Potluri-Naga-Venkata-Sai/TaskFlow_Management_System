@@ -212,13 +212,29 @@ npm --prefix client run build
 
 Import [`postman/TaskFlow.postman_collection.json`](postman/TaskFlow.postman_collection.json) into Postman to test endpoints manually.
 
-## 9. Known Limitations
+## 9. Screenshots
+
+| Login & Live Workflow Visualizer (Light) | Dashboard Overview (Light — Burgundy) |
+| :---: | :---: |
+| ![TaskFlow Login Light](docs/screenshots/login-light.png) | ![TaskFlow Dashboard Light](docs/screenshots/dashboard-light.png) |
+
+| Dashboard Overview (Dark — Obsidian Wine) | TaskFlow Automation Agent |
+| :---: | :---: |
+| ![TaskFlow Dashboard Dark](docs/screenshots/dashboard-dark.png) | ![TaskFlow Agent](docs/screenshots/taskflow-agent.png) |
+
+| Gmail & Calendar Integrations | Mobile Responsive Drawer (`390×844`) |
+| :---: | :---: |
+| ![TaskFlow Integrations](docs/screenshots/integrations.png) | ![TaskFlow Mobile Drawer](docs/screenshots/mobile-drawer.png) |
+
+## 10. Known Limitations
 
 - **Password Reset Email Delivery:** No SMTP server is configured; in non-production environments the API returns `devResetCode` so the complete reset workflow can be tested locally. In production, send the reset code via an email provider (e.g., Nodemailer or Resend) and omit it from the API response.
 - **Google Calendar & Gmail Integrations:** Browser-native Google Calendar links, RFC-5545 `.ics` exports (with `VALARM` reminders), Gmail Compose links, and Email-to-Task parsing work with zero API keys; full two-way background sync requires Google Cloud OAuth 2.0 credentials.
 - **Browser-Local UI Preferences:** Theme, default layout/sort, items per page, automation toggles, and calendar reminder lead times are stored in `localStorage`.
 
-## 10. AI-Assisted Development Using Code0
+## 11. AI-Assisted Development Using Code0
+
+> **Integrity Note:** Code0 VS Code Extension review activities must be executed and verified directly by the developer inside Code0. Do **not** mark any row complete until you run the prompt in Code0 and independently verify its findings.
 
 | Activity | Code0 Assistance | Independent Verification | Outcome |
 |---|---|---|---|
@@ -227,3 +243,13 @@ Import [`postman/TaskFlow.postman_collection.json`](postman/TaskFlow.postman_col
 | Database review | To be documented | To be documented | To be documented |
 | Frontend review | To be documented | To be documented | To be documented |
 | Debugging and testing | To be documented | To be documented | To be documented |
+
+### Quick Copy-Paste Code0 Review Prompts
+
+Run each prompt inside the **Code0 VS Code Extension**, verify the suggestions against the codebase/tests, and paste your real outcome into the table above:
+
+1. **Project understanding:** `"Summarize TaskFlow's MERN architecture, auth flow (including Guest Demo), and how data moves from React through Axios, Express, and Mongoose to MongoDB Atlas."`
+2. **API review:** `"Review server/routes/ and server/controllers/ for REST conventions, HTTP status codes, input validation, regex safety, and error handling gaps."`
+3. **Database review:** `"Review server/models/Task.js, server/models/User.js, and the $facet aggregation in taskController.js for schema constraints, index coverage, and query performance."`
+4. **Frontend review:** `"Review client/src/pages/ and client/src/context/ for React hook issues, stale-while-revalidate caching edge cases, Light/Dark contrast, and accessibility."`
+5. **Debugging and testing:** `"Review server/tests/taskApi.test.js and suggest any missing edge-case tests for CRUD, stats aggregation, password reset expiry, or cross-user task isolation."`
