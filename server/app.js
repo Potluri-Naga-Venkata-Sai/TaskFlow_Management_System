@@ -1,13 +1,45 @@
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
+import mongoose from 'mongoose';
 import taskRoutes from './routes/taskRoutes.js';
 import authRoutes from './routes/authRoutes.js';
 import notFoundMiddleware from './middleware/notFoundMiddleware.js';
 import errorMiddleware from './middleware/errorMiddleware.js';
-import { getDatabaseStatus } from './config/db.js';
+import { connectDB, getDatabaseStatus } from './config/db.js';
 
 const app = express();
+
+// Reuse MongoDB Atlas connection across warm serverless invocations (Vercel Services).
+// When already connected (e.g., server.js or Supertest/MongoMemoryServer), this is a no-op.
+let cachedDbPromise = globalThis.__taskflowDbPromise || null;
+
+async function ensureDatabaseConnected(req, res, next) {
+  if (mongoose.connection.readyState === 1) {
+    return next();
+  }
+  if (!process.env.MONGODB_URI) {
+    return next();
+  }
+  try {
+    if (!cachedDbPromise) {
+      cachedDbPromise = connectDB(process.env.MONGODB_URI).catch((err) => {
+        cachedDbPromise = null;
+        globalThis.__taskflowDbPromise = null;
+        throw err;
+      });
+      globalThis.__taskflowDbPromise = cachedDbPromise;
+    }
+    await cachedDbPromise;
+    return next();
+  } catch (err) {
+    console.error('[Database] Lazy connection error:', err.message);
+    return res.status(503).json({
+      success: false,
+      message: 'Database connection unavailable. Please verify MONGODB_URI and Atlas Network Access.',
+    });
+  }
+}
 
 // Parse comma-separated allowed origins from CLIENT_URL (plus Vercel deployment origin if set)
 const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
@@ -49,6 +81,7 @@ app.use(
 
 app.use(express.json({ limit: '500kb' }));
 app.use(express.urlencoded({ extended: false, limit: '500kb' }));
+app.use('/api', ensureDatabaseConnected);
 
 app.get('/api/health', (_req, res) => {
   const db = getDatabaseStatus();
