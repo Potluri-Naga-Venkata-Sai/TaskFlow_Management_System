@@ -9,11 +9,18 @@ import { getDatabaseStatus } from './config/db.js';
 
 const app = express();
 
-// Parse comma-separated allowed origins from CLIENT_URL
+// Parse comma-separated allowed origins from CLIENT_URL (plus Vercel deployment origin if set)
 const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
   .split(',')
   .map((origin) => origin.trim())
   .filter(Boolean);
+
+if (process.env.VERCEL_URL) {
+  allowedOrigins.push(`https://${process.env.VERCEL_URL}`);
+}
+if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+  allowedOrigins.push(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`);
+}
 
 const isDevelopment = (process.env.NODE_ENV || 'development') !== 'production';
 const localhostOriginPattern = /^http:\/\/(localhost|127\.0\.0\.1):\d+$/;
