@@ -1,0 +1,355 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Premium Burgundy Theme Tokens (Crisp Light Alabaster & Obsidian Dark)
+   ========================================================================== */
+
+:root,
+html[data-theme='light'] {
+  /* Restore --brand-* RGB variables so even cached dev servers render solid Burgundy */
+  --brand-50: 253 242 244;
+  --brand-100: 252 231 235;
+  --brand-200: 249 207 216;
+  --brand-300: 242 166 183;
+  --brand-400: 217 94 123;
+  --brand-500: 169 38 71;
+  --brand-600: 136 19 55;
+  --brand-700: 110 16 45;
+  --brand-800: 88 14 37;
+  --brand-900: 70 12 31;
+  --accent-rgb: 136 19 55;
+  --accent-light-rgb: 169 38 71;
+  --accent-grad-from: #881337;
+  --accent-grad-to: #581c36;
+  --app-canvas: #f8f4f5;
+  --sidebar-surface: rgba(255, 253, 253, 0.96);
+  --navbar-surface: rgba(255, 253, 253, 0.94);
+  --card-surface-bg: #ffffff;
+  --surface-border: #e9dee1;
+  --hero-bg: linear-gradient(135deg, #ffffff 0%, #fdf2f4 60%, #f9ebf0 100%);
+  --progress-track: #eadde1;
+  --grid-line: rgba(136, 19, 55, 0.065);
+  --text-primary: #1c1417;
+}
+
+html.dark,
+html[data-theme='dark'] {
+  --brand-50: 54 14 28;
+  --brand-100: 76 19 38;
+  --brand-200: 108 25 51;
+  --brand-300: 253 164 175;
+  --brand-400: 251 113 133;
+  --brand-500: 225 29 72;
+  --brand-600: 159 18 57;
+  --brand-700: 136 19 55;
+  --brand-800: 88 14 37;
+  --brand-900: 54 14 28;
+  --accent-rgb: 190 18 60;
+  --accent-light-rgb: 244 63 94;
+  --accent-grad-from: #9f1239;
+  --accent-grad-to: #4c1d3d;
+  --app-canvas: #0b0709;
+  --sidebar-surface: rgba(20, 12, 16, 0.95);
+  --navbar-surface: rgba(20, 12, 16, 0.92);
+  --card-surface-bg: rgba(26, 16, 21, 0.96);
+  --surface-border: #2e1e25;
+  --hero-bg: linear-gradient(135deg, rgba(26, 16, 21, 0.96) 0%, rgba(88, 14, 37, 0.42) 60%, rgba(20, 12, 16, 0.96) 100%);
+  --progress-track: #2e1e25;
+  --grid-line: rgba(244, 63, 94, 0.07);
+  --text-primary: #f8f4f5;
+}
+
+html,
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--app-canvas) !important;
+  color: var(--text-primary);
+  transition: background-color 0.25s ease, color 0.2s ease;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d6c5ca transparent;
+}
+
+html.dark * {
+  scrollbar-color: #3d2831 transparent;
+}
+
+/* Shared Surface & Gradient Utilities */
+.theme-canvas {
+  background-color: var(--app-canvas);
+}
+
+.theme-sidebar {
+  background-color: var(--sidebar-surface);
+  border-color: var(--surface-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.theme-navbar {
+  background-color: var(--navbar-surface);
+  border-color: var(--surface-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.theme-hero {
+  background: var(--hero-bg);
+  border-color: var(--surface-border);
+}
+
+.theme-gradient {
+  background-color: var(--accent-grad-from);
+  background-image: linear-gradient(135deg, var(--accent-grad-from) 0%, var(--accent-grad-to) 100%);
+}
+
+.theme-gradient-hover:hover {
+  background-image: linear-gradient(135deg, #6e102d 0%, #460c1f 100%);
+}
+
+/* Guarantee visible text & background even before Vite restarts Tailwind config */
+html[data-theme='light'] .bg-brand-600 {
+  background-color: #881337 !important;
+}
+html[data-theme='light'] .bg-brand-50 {
+  background-color: #fdf2f4 !important;
+}
+html[data-theme='light'] .text-brand-600 {
+  color: #881337 !important;
+}
+html[data-theme='light'] .text-brand-700 {
+  color: #6e102d !important;
+}
+html[data-theme='light'] .text-brand-500 {
+  color: #a92647 !important;
+}
+html[data-theme='light'] .border-brand-200 {
+  border-color: #f9cfd8 !important;
+}
+html[data-theme='light'] .bg-brand-100 {
+  background-color: #fce7eb !important;
+}
+html[data-theme='light'] .hover\:bg-brand-700:hover {
+  background-color: #6e102d !important;
+}
+html[data-theme='light'] .hover\:bg-brand-100:hover {
+  background-color: #fce7eb !important;
+}
+/* Ensure secondary/muted text always meets strong WCAG contrast in Light mode */
+html[data-theme='light'] .text-slate-400 {
+  color: #5b6778 !important;
+}
+html[data-theme='light'] .text-slate-500 {
+  color: #475569 !important;
+}
+html[data-theme='light'] input::placeholder,
+html[data-theme='light'] textarea::placeholder {
+  color: #64748b !important;
+  opacity: 1;
+}
+
+html.dark .bg-brand-600 {
+  background-color: #9f1239 !important;
+}
+html.dark .text-brand-400 {
+  color: #fb7185 !important;
+}
+html.dark .text-brand-300 {
+  color: #fda4af !important;
+}
+
+.card-surface {
+  border-radius: 1rem;
+  border: 1px solid var(--surface-border);
+  background-color: var(--card-surface-bg);
+  box-shadow: 0 1px 2px 0 rgb(28 20 23 / 0.05), 0 1px 3px 0 rgb(28 20 23 / 0.03);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.card-interactive {
+  border-radius: 1rem;
+  border: 1px solid var(--surface-border);
+  background-color: var(--card-surface-bg);
+  box-shadow: 0 1px 2px 0 rgb(28 20 23 / 0.05), 0 1px 3px 0 rgb(28 20 23 / 0.03);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgb(var(--accent-light-rgb) / 0.5);
+  box-shadow: 0 12px 26px -8px rgb(var(--accent-rgb) / 0.18), 0 4px 10px -4px rgb(28 20 23 / 0.08);
+}
+
+/* Signature Animated Grid Backdrop (shared by Login & Main UI) */
+.ambient-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 90% 85% at 50% 45%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 45%, #000 35%, transparent 100%);
+  animation: gridDrift 26s linear infinite;
+}
+
+/* Flowing glowing dot along workflow connectors */
+.workflow-connector-dot {
+  animation: flowDown 2.2s ease-in-out infinite;
+}
+
+/* Diagonal button shimmer */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 75%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 80%
+  );
+  transition: left 0.55s ease;
+}
+
+.btn-shimmer:hover::after {
+  left: 140%;
+}
+
+@layer utilities {
+  .animate-fade-in { animation: fadeIn 0.2s ease-out both; }
+  .animate-fade-up { animation: fadeUp 0.34s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .animate-page-in { animation: pageIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .animate-scale-in { animation: scaleIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .animate-slide-in-right { animation: slideInRight 0.24s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .animate-bot-pop { animation: botPop 0.26s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .animate-float-subtle { animation: floatSubtle 3.4s ease-in-out infinite; }
+  .animate-drift-slow { animation: driftSlow 7.5s ease-in-out infinite; }
+  .animate-drift-reverse { animation: driftReverse 8.8s ease-in-out infinite; }
+  .animate-pulse-soft { animation: pulseSoft 4.6s ease-in-out infinite; }
+  .animate-shake { animation: shake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+  .animate-sonar { animation: sonar 4.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+  .animate-particle-rise { animation: particleRise linear infinite; }
+  .animate-caret { animation: caretBlink 0.9s step-end infinite; }
+
+  .animate-shimmer {
+    background: linear-gradient(90deg, rgba(148, 163, 184, 0.14) 25%, rgba(148, 163, 184, 0.28) 50%, rgba(148, 163, 184, 0.14) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s ease-in-out infinite;
+  }
+
+  .stagger-1 { animation-delay: 30ms; }
+  .stagger-2 { animation-delay: 70ms; }
+  .stagger-3 { animation-delay: 110ms; }
+  .stagger-4 { animation-delay: 150ms; }
+  .stagger-5 { animation-delay: 190ms; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes botPop {
+  from { opacity: 0; transform: scale(0.9) translateY(14px); transform-origin: bottom right; }
+  to { opacity: 1; transform: scale(1) translateY(0); transform-origin: bottom right; }
+}
+
+@keyframes floatSubtle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes driftSlow {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(6px, -10px, 0); }
+}
+
+@keyframes driftReverse {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-6px, 10px, 0); }
+}
+
+@keyframes pulseSoft {
+  0%, 100% { opacity: 0.14; transform: scale(1); }
+  50% { opacity: 0.24; transform: scale(1.06); }
+}
+
+@keyframes gridDrift {
+  0% { background-position: 0 0; }
+  100% { background-position: 48px 48px; }
+}
+
+@keyframes flowDown {
+  0% { transform: translateY(-4px); opacity: 0; }
+  30% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(20px); opacity: 0; }
+}
+
+@keyframes shake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-5px); }
+  40%, 60% { transform: translateX(5px); }
+}
+
+@keyframes sonar {
+  0% { transform: translate(-50%, -50%) scale(0.72); opacity: 0.3; }
+  100% { transform: translate(-50%, -50%) scale(1.65); opacity: 0; }
+}
+
+@keyframes particleRise {
+  0% { transform: translateY(15vh) scale(0.8); opacity: 0; }
+  15% { opacity: 0.45; }
+  85% { opacity: 0.4; }
+  100% { transform: translateY(-105vh) scale(1.1); opacity: 0; }
+}
+
+@keyframes caretBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
